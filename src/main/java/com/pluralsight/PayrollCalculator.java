@@ -15,5 +15,13 @@ public class PayrollCalculator {
 
         System.out.println("Pay rate:");
         double rate = scanner.nextDouble();
+
+        if (hours > 40) {
+            double overtime = hours - 40;
+            double overtimePay = overtime * (rate * 1.5);
+            double standartHours = 40 * rate;
+
+            System.out.printf("Your gross pay is: %f + %f", standartHours, overtimePay);
+        }
     }
 }
